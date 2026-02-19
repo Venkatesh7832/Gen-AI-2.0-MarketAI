@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Sales Pitch Generator</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+	<div class="navbar-content">
+		<a href="/" class="navbar-brand">MarketAI Suite</a>
+		<div class="navbar-auth">
+			<a href="/history">History</a>
+			<a href="/">← Back to Dashboard</a>
+
+				<select id="themeSelect" class="theme-select" title="Theme">
+					<option value="system">System</option>
+					<option value="light">Light</option>
+					<option value="dark">Dark</option>
+				</select>
+		</div>
+	</div>
+</nav>
+
+<!-- Main Content -->
+<main>
+	<div class="container" style="max-width: 800px;">
+		<div class="page-header" style="margin-bottom: 32px;">
+			<div class="page-header-content">
+				<h1>Sales Pitch Generator</h1>
+				<p class="subtitle">Create compelling and personalized sales pitches</p>
+			</div>
+		</div>
+
+		<form id="pitchForm">
+			<div class="form-group">
+				<label for="product">Product or Service</label>
+				<input id="product" name="product" placeholder="e.g., Cloud analytics platform" required>
+			</div>
+
+			<div class="form-group">
+				<label for="customer">Customer/Prospect</label>
+				<input id="customer" name="customer" placeholder="e.g., Enterprise companies in finance" required>
+			</div>
+
+			<button type="submit">Generate Pitch</button>
+		</form>
+
+		<div class="result-container" id="resultContainer" style="display: none;">
+			<h3>Pitch Generated</h3>
+			<pre id="result"></pre>
+		</div>
+	</div>
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script src="{{ url_for('static', filename='theme.js') }}"></script>
+
+</body>
+</html>

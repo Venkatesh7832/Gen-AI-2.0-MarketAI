@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Lead Scoring</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+	<div class="navbar-content">
+		<a href="/" class="navbar-brand">MarketAI Suite</a>
+		<div class="navbar-auth">
+			<a href="/history">History</a>
+			<a href="/">← Back to Dashboard</a>
+
+				<select id="themeSelect" class="theme-select" title="Theme">
+					<option value="system">System</option>
+					<option value="light">Light</option>
+					<option value="dark">Dark</option>
+				</select>
+		</div>
+	</div>
+</nav>
+
+<!-- Main Content -->
+<main>
+	<div class="container" style="max-width: 800px;">
+		<div class="page-header" style="margin-bottom: 32px;">
+			<div class="page-header-content">
+				<h1>Lead Scoring</h1>
+				<p class="subtitle">Identify and prioritize high-quality leads</p>
+			</div>
+		</div>
+
+		<form id="leadForm">
+			<div class="form-group">
+				<label for="name">Lead Name / Company</label>
+				<input id="name" name="name" placeholder="e.g., John Smith / Acme Corp" required>
+			</div>
+
+			<div class="form-group">
+				<label for="budget">Budget</label>
+				<input id="budget" name="budget" placeholder="e.g., $50,000 - $100,000" required>
+			</div>
+
+			<div class="form-group">
+				<label for="need">Business Need</label>
+				<input id="need" name="need" placeholder="e.g., Need automation for sales workflow" required>
+			</div>
+
+			<div class="form-group">
+				<label for="urgency">Urgency Level</label>
+				<input id="urgency" name="urgency" placeholder="e.g., High - looking to implement in 30 days" required>
+			</div>
+
+			<button type="submit">Score Lead</button>
+		</form>
+
+		<div class="result-container" id="resultContainer" style="display: none;">
+			<h3>Lead Score Results</h3>
+			<pre id="result"></pre>
+		</div>
+	</div>
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script src="{{ url_for('static', filename='theme.js') }}"></script>
+
+</body>
+</html>

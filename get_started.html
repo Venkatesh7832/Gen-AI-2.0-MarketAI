@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>MarketAI Suite - AI-Powered Marketing</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+	<div class="navbar-content">
+		<a href="/" class="navbar-brand">MarketAI Suite</a>
+		<div class="navbar-auth">
+			<a href="/login">Login</a>
+			<a href="/signup" style="background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none;">Sign up</a>
+		</div>
+	</div>
+</nav>
+
+<script src="{{ url_for('static', filename='theme.js') }}"></script>
+
+<!-- Main Content -->
+<main>
+	<!-- Hero Section -->
+	<section style="padding: 80px 20px; background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(236, 72, 153, 0.05)); position: relative; overflow: hidden;">
+		<div style="position: absolute; top: -50%; right: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(59, 130, 246, 0.1), transparent); border-radius: 50%; z-index: 0;"></div>
+		<div style="max-width: 900px; margin: 0 auto; position: relative; z-index: 1;">
+			<div style="text-align: center; margin-bottom: 60px;">
+				<span style="display: inline-block; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 14px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 16px;">✨ AI-Powered Marketing Suite</span>
+				
+				<h1 class="gradient" style="font-size: 56px; margin: 0 0 20px 0; line-height: 1.2; font-weight: 700;">Transform Your Marketing with AI</h1>
+				
+				<p style="font-size: 20px; color: var(--text-500); margin: 0 0 40px 0; max-width: 700px; margin-left: auto; margin-right: auto; line-height: 1.6;">
+					Generate high-performing campaigns, craft persuasive pitches, and identify premium leads in seconds. Powered by advanced AI.
+				</p>
+
+				<div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px;">
+					<a href="/signup" style="padding: 16px 32px; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: white; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; transition: 0.3s ease; box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);">Get Started Free</a>
+					<a href="/login" style="padding: 16px 32px; background: var(--bg-50); color: var(--text-900); border: 2px solid var(--border); border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; transition: 0.3s ease;">Sign In</a>
+				</div>
+				<p style="font-size: 13px; color: var(--text-500); margin: 0;">No credit card required • 14-day free trial</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Features Section -->
+	<section style="padding: 80px 20px;">
+		<div style="max-width: 1200px; margin: 0 auto;">
+			<div style="text-align: center; margin-bottom: 60px;">
+				<h2 style="font-size: 40px; margin: 0 0 16px 0; color: var(--text-900);">Why Marketing Teams Choose MarketAI</h2>
+				<p style="font-size: 16px; color: var(--text-500); margin: 0;">Everything you need to create, optimize, and scale your marketing</p>
+			</div>
+
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-bottom: 60px;">
+				<!-- Feature Card 1 -->
+				<div style="background: var(--bg-50); border: 2px solid transparent; border-radius: 12px; padding: 32px; transition: 0.3s ease; background-image: linear-gradient(var(--bg-50), var(--bg-50)), linear-gradient(135deg, var(--accent-1), var(--accent-2)); background-origin: border-box; background-clip: padding-box, border-box; position: relative;">
+					<div style="width: 56px; height: 56px; background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.05)); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: var(--accent-1);">
+						<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+							<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+						</svg>
+					</div>
+					<h3 style="font-size: 20px; font-weight: 700; margin: 0 0 12px 0; color: var(--text-900);">AI-Powered Content</h3>
+					<p style="color: var(--text-500); margin: 0; line-height: 1.6;">Generate professional marketing campaigns and sales pitches in seconds with advanced AI algorithms</p>
+				</div>
+
+				<!-- Feature Card 2 -->
+				<div style="background: var(--bg-50); border: 2px solid transparent; border-radius: 12px; padding: 32px; transition: 0.3s ease; background-image: linear-gradient(var(--bg-50), var(--bg-50)), linear-gradient(135deg, var(--accent-3), var(--accent-4)); background-origin: border-box; background-clip: padding-box, border-box;">
+					<div style="width: 56px; height: 56px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.05)); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: var(--accent-3);">
+						<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+							<path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+						</svg>
+					</div>
+					<h3 style="font-size: 20px; font-weight: 700; margin: 0 0 12px 0; color: var(--text-900);">Lightning Fast</h3>
+					<p style="color: var(--text-500); margin: 0; line-height: 1.6;">Get results instantly. No waiting for designers or copywriters. Create campaigns in minutes, not days</p>
+				</div>
+
+				<!-- Feature Card 3 -->
+				<div style="background: var(--bg-50); border: 2px solid transparent; border-radius: 12px; padding: 32px; transition: 0.3s ease; background-image: linear-gradient(var(--bg-50), var(--bg-50)), linear-gradient(135deg, var(--accent-5), var(--accent-2)); background-origin: border-box; background-clip: padding-box, border-box;">
+					<div style="width: 56px; height: 56px; background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(139, 92, 246, 0.05)); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: var(--accent-5);">
+						<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+							<path d="M12 1C5.9 1 1 5.9 1 12s4.9 11 11 11 11-4.9 11-11S18.1 1 12 1zm0 20c-4.97 0-9-4.03-9-9s4.03-9 9-9 9 4.03 9 9-4.03 9-9 9zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 9 15.5 9 14 9.67 14 10.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 9 8.5 9 7 9.67 7 10.5 7.67 12 8.5 12zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+						</svg>
+					</div>
+					<h3 style="font-size: 20px; font-weight: 700; margin: 0 0 12px 0; color: var(--text-900);">Multi-Platform Ready</h3>
+					<p style="color: var(--text-500); margin: 0; line-height: 1.6;">Optimize for LinkedIn, Instagram, TikTok, Facebook, and more. One tool for all platforms</p>
+				</div>
+			</div>
+
+			<!-- Additional Features -->
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 60px;">
+				<div style="display: flex; gap: 16px;">
+					<div style="width: 48px; height: 48px; background: rgba(59, 130, 246, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--accent-1); flex-shrink: 0; font-weight: 700; font-size: 20px;">📊</div>
+					<div>
+						<h4 style="margin: 0 0 4px 0; color: var(--text-900); font-weight: 600;">Real-Time Analytics</h4>
+						<p style="margin: 0; color: var(--text-500); font-size: 14px;">Track performance and optimize your campaigns</p>
+					</div>
+				</div>
+
+				<div style="display: flex; gap: 16px;">
+					<div style="width: 48px; height: 48px; background: rgba(236, 72, 153, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--accent-2); flex-shrink: 0; font-weight: 700; font-size: 20px;">🎯</div>
+					<div>
+						<h4 style="margin: 0 0 4px 0; color: var(--text-900); font-weight: 600;">Lead Scoring</h4>
+						<p style="margin: 0; color: var(--text-500); font-size: 14px;">Identify and prioritize your best prospects</p>
+					</div>
+				</div>
+
+				<div style="display: flex; gap: 16px;">
+					<div style="width: 48px; height: 48px; background: rgba(16, 185, 129, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--accent-3); flex-shrink: 0; font-weight: 700; font-size: 20px;">🚀</div>
+					<div>
+						<h4 style="margin: 0 0 4px 0; color: var(--text-900); font-weight: 600;">Instant Deployment</h4>
+						<p style="margin: 0; color: var(--text-500); font-size: 14px;">Launch campaigns immediately across channels</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- CTA Section -->
+	<section style="padding: 80px 20px; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); position: relative; overflow: hidden;">
+		<div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"none\" fill-rule=\"evenodd\"><g fill=\"%23ffffff\" fill-opacity=\"0.05\"><path d=\"M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\"/></g></g></svg>'); opacity: 0.5;"></div>
+		<div style="max-width: 800px; margin: 0 auto; text-align: center; position: relative; z-index: 1;">
+			<h2 style="font-size: 44px; color: white; margin: 0 0 16px 0; font-weight: 700;">Ready to transform your marketing?</h2>
+			<p style="font-size: 18px; color: rgba(255, 255, 255, 0.9); margin: 0 0 32px 0; line-height: 1.6;">Join thousands of marketing teams already using MarketAI to create high-performing campaigns.</p>
+			<a href="/signup" style="display: inline-block; padding: 18px 40px; background: white; color: var(--accent-1); border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 16px; transition: 0.3s ease; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);">Start Your Free Trial</a>
+			<p style="margin-top: 16px; color: rgba(255, 255, 255, 0.8); font-size: 14px;">🎁 No credit card required • 14-day free trial • Full feature access</p>
+		</div>
+	</section>
+</main>
+
+</body>
+</html>

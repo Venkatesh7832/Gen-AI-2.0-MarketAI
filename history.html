@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>My History - MarketAI Suite</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+	<style>
+		.history-item {
+			background: var(--bg-50);
+			border: 1px solid var(--border);
+			border-radius: 12px;
+			padding: 20px;
+			margin-bottom: 16px;
+			transition: 0.3s ease;
+		}
+		.history-item:hover {
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+			transform: translateY(-2px);
+		}
+		.history-item-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: start;
+			margin-bottom: 12px;
+		}
+		.history-item-title {
+			font-size: 16px;
+			font-weight: 600;
+			color: var(--text-900);
+			margin: 0;
+		}
+		.history-item-type {
+			display: inline-block;
+			font-size: 12px;
+			font-weight: 600;
+			padding: 4px 12px;
+			border-radius: 6px;
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+		}
+		.type-campaign {
+			background: rgba(59, 130, 246, 0.15);
+			color: var(--accent-1);
+		}
+		.type-pitch {
+			background: rgba(236, 72, 153, 0.15);
+			color: var(--accent-2);
+		}
+		.type-lead {
+			background: rgba(16, 185, 129, 0.15);
+			color: var(--accent-3);
+		}
+		.history-item-date {
+			font-size: 12px;
+			color: var(--text-500);
+		}
+		.history-item-content {
+			background: var(--bg-0);
+			padding: 12px;
+			border-radius: 8px;
+			font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+			font-size: 13px;
+			line-height: 1.5;
+			color: var(--text-700);
+			max-height: 200px;
+			overflow-y: auto;
+			border-left: 3px solid var(--accent-1);
+			word-wrap: break-word;
+			white-space: pre-wrap;
+		}
+		.history-empty {
+			text-align: center;
+			padding: 60px 20px;
+		}
+		.history-empty svg {
+			width: 80px;
+			height: 80px;
+			margin-bottom: 20px;
+			opacity: 0.3;
+		}
+		.history-empty h3 {
+			color: var(--text-500);
+			margin-bottom: 12px;
+		}
+		.history-empty p {
+			color: var(--text-500);
+			margin: 0;
+		}
+		.history-actions {
+			display: flex;
+			gap: 8px;
+			margin-top: 12px;
+		}
+		.history-btn {
+			padding: 6px 12px;
+			font-size: 12px;
+			background: var(--accent-1);
+			color: white;
+			border: none;
+			border-radius: 6px;
+			cursor: pointer;
+			transition: 0.2s ease;
+		}
+		.history-btn:hover {
+			background: #2563eb;
+		}
+		.history-btn.secondary {
+			background: var(--bg-100);
+			color: var(--text-900);
+		}
+		.history-btn.secondary:hover {
+			background: var(--bg-200);
+		}
+		.filter-tabs {
+			display: flex;
+			gap: 12px;
+			margin-bottom: 24px;
+			border-bottom: 2px solid var(--border);
+			padding-bottom: 16px;
+		}
+		.filter-tab {
+			padding: 8px 16px;
+			background: none;
+			border: none;
+			font-weight: 600;
+			color: var(--text-500);
+			cursor: pointer;
+			transition: 0.2s ease;
+			border-bottom: 3px solid transparent;
+			margin-bottom: -19px;
+		}
+		.filter-tab:hover {
+			color: var(--text-900);
+		}
+		.filter-tab.active {
+			color: var(--accent-1);
+			border-bottom-color: var(--accent-1);
+		}
+	</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+	<div class="navbar-content">
+		<a href="/" class="navbar-brand">MarketAI Suite</a>
+		<div class="navbar-auth">
+			<a href="/home">← Back to Dashboard</a>
+			<span class="user-badge">{{ user }}</span>
+			<a href="/logout">Logout</a>
+				<select id="themeSelect" class="theme-select" title="Theme">
+					<option value="system">System</option>
+					<option value="light">Light</option>
+					<option value="dark">Dark</option>
+				</select>
+		</div>
+	</div>
+</nav>
+
+<!-- Main Content -->
+<main>
+	<div class="container">
+		<div class="page-header" style="margin-bottom: 32px;">
+			<div class="page-header-content">
+				<h1>My Work History</h1>
+				<p class="subtitle">View all your generated campaigns, pitches, and lead scores</p>
+			</div>
+		</div>
+
+		<!-- Filter Tabs -->
+		<div class="filter-tabs">
+			<button class="filter-tab active" onclick="filterHistory('all')">All Work</button>
+			<button class="filter-tab" onclick="filterHistory('campaign')">📊 Campaigns</button>
+			<button class="filter-tab" onclick="filterHistory('pitch')">🎯 Pitches</button>
+			<button class="filter-tab" onclick="filterHistory('lead')">📈 Lead Scoring</button>
+
+			<div style="margin-left:auto; display:flex; align-items:center; gap:8px;">
+				<label for="sortSelect" style="font-size:13px; color:var(--text-600);">Sort:</label>
+				<select id="sortSelect" style="padding:6px 8px; border-radius:6px; border:1px solid var(--border); background:var(--bg-0); color:var(--text-900);">
+					<option value="newest">Newest first</option>
+					<option value="oldest">Oldest first</option>
+				</select>
+			</div>
+		</div>
+
+		<!-- History List -->
+		<div id="historyContainer">
+			<div class="history-empty">
+				<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-2-5h4v2h-4v-2zm0-10h4v6h-4V5z" fill="currentColor"/>
+				</svg>
+				<h3>No work history yet</h3>
+				<p>Generate your first campaign, pitch, or lead score to see it here</p>
+				<div style="margin-top: 24px;">
+					<a href="/campaign" class="btn btn-primary" style="margin-right: 12px;">Create Campaign</a>
+					<a href="/pitch" class="btn btn-secondary">Create Pitch</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</main>
+
+<script>
+	let allHistory = [];
+	let currentFilter = 'all';
+
+	// Load history on page load
+	async function loadHistory() {
+		try {
+			const res = await fetch('/me/history', {
+				credentials: 'include'
+			});
+			const data = await res.json();
+			
+			if (data.history && data.history.length > 0) {
+				allHistory = data.history.reverse(); // Show newest first
+				displayHistory(allHistory);
+			}
+		} catch (error) {
+			console.error('Error loading history:', error);
+		}
+	}
+
+	function displayHistory(items) {
+		const container = document.getElementById('historyContainer');
+		
+		if (items.length === 0) {
+			container.innerHTML = `
+				<div class="history-empty">
+					<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-2-5h4v2h-4v-2zm0-10h4v6h-4V5z" fill="currentColor"/>
+					</svg>
+					<h3>No results found</h3>
+					<p>Try a different filter or create new content</p>
+				</div>
+			`;
+			return;
+		}
+
+		container.innerHTML = items.map((item, index) => {
+			// normalize legacy type names
+			const rawType = item.type || 'other';
+			const normType = rawType === 'lead_score' ? 'lead' : rawType;
+			const type = getItemType(normType);
+			const typeClass = `type-${type.key}`;
+
+			// prefer full result, fallback to result_preview for older entries
+		const content = item.result || item.result_preview || '';
+
+		const date = item.timestamp ? new Date(item.timestamp).toLocaleDateString('en-US', {
+			month: 'short',
+			day: 'numeric',
+			year: 'numeric'
+		}) : 'Unknown date';
+
+			return `
+				<div class="history-item" data-type="${type.key}">
+					<div class="history-item-header">
+						<div>
+							<p class="history-item-title">${type.icon} ${type.name}</p>
+							<span class="history-item-type ${typeClass}">${type.label}</span>
+						</div>
+						<span class="history-item-date">${date}</span>
+					</div>
+					<div class="history-item-content">${escapeHtml(content)}</div>
+					<div class="history-actions">
+						<button class="history-btn" onclick="copyToClipboard(${index})">📋 Copy</button>
+						<button class="history-btn secondary" onclick="downloadContent(${index})">⬇️ Download</button>
+					</div>
+				</div>
+			`;
+		}).join('');
+	}
+
+	function getItemType(type) {
+		const types = {
+			'campaign': { name: 'Campaign', label: 'Campaign', key: 'campaign', icon: '📊' },
+			'pitch': { name: 'Sales Pitch', label: 'Pitch', key: 'pitch', icon: '🎯' },
+			'lead': { name: 'Lead Score', label: 'Lead Scoring', key: 'lead', icon: '📈' }
+		};
+		return types[type] || { name: 'Unknown', label: 'Other', key: 'other', icon: '📝' };
+	}
+
+	function filterHistory(type) {
+		currentFilter = type;
+		
+		// Update active tab
+		document.querySelectorAll('.filter-tab').forEach(tab => {
+			tab.classList.remove('active');
+		});
+		event.target.classList.add('active');
+
+		// Filter and display
+		if (type === 'all') {
+			displayHistory(allHistory);
+		} else {
+			const filtered = allHistory.filter(item => {
+				const itemType = (item.type === 'lead_score') ? 'lead' : (item.type || 'other');
+				return itemType === type;
+			});
+			displayHistory(filtered);
+		}
+	}
+
+	function escapeHtml(text) {
+		const map = {
+			'&': '&amp;',
+			'<': '&lt;',
+			'>': '&gt;',
+			'"': '&quot;',
+			"'": '&#039;'
+		};
+		return text.replace(/[&<>"']/g, m => map[m]);
+	}
+
+	function copyToClipboard(index) {
+		const item = allHistory[index];
+		const text = item.result;
+		navigator.clipboard.writeText(text).then(() => {
+			alert('Copied to clipboard!');
+		}).catch(() => {
+			alert('Failed to copy');
+		});
+	}
+
+	function downloadContent(index) {
+		const item = allHistory[index];
+		const type = getItemType(item.type);
+		const content = item.result;
+		const filename = `${type.name}_${new Date(item.timestamp).getTime()}.txt`;
+		
+		const element = document.createElement('a');
+		element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(content));
+		element.setAttribute('download', filename);
+		element.style.display = 'none';
+		document.body.appendChild(element);
+		element.click();
+		document.body.removeChild(element);
+	}
+
+	// Sorting and loading
+	const sortSelect = document.getElementById('sortSelect');
+	let currentSort = 'newest';
+
+	function applySortAndDisplay() {
+		if (!allHistory || !Array.isArray(allHistory)) return;
+
+		allHistory.sort((a, b) => {
+			const ta = a && a.timestamp ? new Date(a.timestamp).getTime() : 0;
+			const tb = b && b.timestamp ? new Date(b.timestamp).getTime() : 0;
+
+			if (currentSort === 'newest') return tb - ta;
+			if (currentSort === 'oldest') return ta - tb;
+			return tb - ta;
+		});
+
+		if (currentFilter === 'all') {
+			displayHistory(allHistory);
+		} else {
+			const filtered = allHistory.filter(item => {
+				const itemType = (item.type === 'lead_score') ? 'lead' : (item.type || 'other');
+				return itemType === currentFilter;
+			});
+			displayHistory(filtered);
+		}
+	}
+
+	sortSelect.addEventListener('change', function(e) {
+		currentSort = e.target.value;
+		applySortAndDisplay();
+	});
+
+	// Load history when page loads
+	loadHistory();
+</script>
+</script>
+
+<script src="{{ url_for('static', filename='theme.js') }}"></script>
+
+</body>
+</html>

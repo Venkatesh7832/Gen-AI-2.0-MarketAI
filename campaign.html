@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Campaign Generator</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+	<div class="navbar-content">
+		<a href="/" class="navbar-brand">MarketAI Suite</a>
+		<div class="navbar-auth">
+			<a href="/history">History</a>
+			<a href="/">← Back to Dashboard</a>
+
+				<select id="themeSelect" class="theme-select" title="Theme">
+					<option value="system">System</option>
+					<option value="light">Light</option>
+					<option value="dark">Dark</option>
+				</select>
+		</div>
+	</div>
+</nav>
+
+<!-- Main Content -->
+<main>
+	<div class="container" style="max-width: 800px;">
+		<div class="page-header" style="margin-bottom: 32px;">
+			<div class="page-header-content">
+				<h1>Campaign Generator</h1>
+				<p class="subtitle">Create data-driven marketing campaigns powered by AI</p>
+			</div>
+		</div>
+
+		<form id="campaignForm">
+			<div class="form-group">
+				<label for="product">Product or Service</label>
+				<input id="product" name="product" placeholder="e.g., SaaS project management tool" required>
+			</div>
+
+			<div class="form-group">
+				<label for="audience">Target Audience</label>
+				<input id="audience" name="audience" placeholder="e.g., Startups and SMBs" required>
+			</div>
+
+			<div class="form-group">
+				<label for="platform">Platform</label>
+				<input id="platform" name="platform" placeholder="e.g., LinkedIn, Instagram, TikTok" required>
+			</div>
+
+			<button type="submit">Generate Campaign</button>
+		</form>
+
+		<div class="result-container" id="resultContainer" style="display: none;">
+			<h3>Campaign Generated</h3>
+			<pre id="result"></pre>
+		</div>
+	</div>
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script src="{{ url_for('static', filename='theme.js') }}"></script>
+
+</body>
+</html>
